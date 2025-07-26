@@ -16,9 +16,9 @@ JND points are found by repeatedly using a bisection search algorithm:
 
    * Compare the leftmost image in range to the anchor.
    
-   * If ND, move to the range [(left + anchor) / 2, anchor].
+   * If ND, move to the range $\left[ \frac{\text{left} + \text{anchor}}{2},\ \text{anchor} \right]$.
 
-   * If UD, move to the range [left, (left + anchor) / 2].
+   * If UD, move to the range $\left[ \text{left},\ \frac{\text{left} + \text{anchor}}{2} \right]$.
 
 
 <img width="412" height="300" alt="image" src="https://github.com/user-attachments/assets/e899dc68-0207-4fae-8776-41c99d224b4d" />
@@ -29,26 +29,89 @@ JND points are found by repeatedly using a bisection search algorithm:
    (a) the comparison image is adjacent to the anchor, or
    
    (b) the comparison is different from the anchor, but [comparison + 1] isn't.
-<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/65035080-da9c-4a3f-afe1-ce7ab0e76ef0" />
+<img width="320" height="356" alt="image" src="https://github.com/user-attachments/assets/3092b5d4-923b-425e-bf52-4e5b506646a9" />
 
 
 # Dataset breakdown
 
-## Number of Images
+## Structure
 
-## Label Format 
+```
+MCL-JCI
+├── readme
+├── readme.txt
+├── SQF_plot
+│   ├── image_1_SQF.PNG
+│   ├── ...
+│   └── image_50_SQF.PNG
+├── SQF_data
+│   ├── Image_1_l_h.txt
+│   ├── ...
+│   └── Image_50_l_h.txt
+├── JND_samples
+│   ├── JND_image_01.txt
+│   ├── ...
+│   └── JND_image_50.txt
+├── source_images
+│   └── [BMP]
+│       ├── ImageJND_SRC01.BMP
+│       ├── ...
+│       └── ImageJND_SRC50.BMP
+└── distorted_image
+    ├── ImageJND_SRC01
+    │   ├── ImageJND_SRC01_001.JPG
+    │   ├── ...
+    │   └── ImageJND_SRC01_100.JPG
+    ├── ...
+    └── ImageJND_SRC50
+```
 
-### labels example
+## Images
 
+   * 50 source images: 
+       * Format: BPM. 
+       * Resolution: 1920×1080.
 
-## rating explained
+   * 5,000 distorted images:
+       * 100 JPEG-coded versions per source image -- Quality Factor (QF) varying from 1 to 100.
+       * Format: JPG
+       * Resolution: 1920×1080.
 
-### Understanding QF/QP Factors
+Source <------> QF = 1
 
+<img width="480" height="270" alt="ImageJND_SRC07" src="https://github.com/user-attachments/assets/88a2ab03-a69f-4f1b-8304-41b2e53b3eaa" />
+<img width="480" height="270" alt="ImageJND_SRC07_001" src="https://github.com/user-attachments/assets/2d7b8328-8c5d-400f-828b-d08db876a031" />
 
-## Distortion Type
+<img width="480" height="270" alt="ImageJND_SRC13" src="https://github.com/user-attachments/assets/39bd6d8c-b871-480e-922d-a622e8b1c2ea" />
+<img width="480" height="270" alt="ImageJND_SRC13_001" src="https://github.com/user-attachments/assets/88fd9ce2-6f0e-4efc-a052-7fad7915bc47" />
 
-## Dataset Organization
+<img width="480" height="270" alt="ImageJND_SRC44" src="https://github.com/user-attachments/assets/1fc3e279-372f-4996-92c4-10fcb3693cdf" />
+<img width="480" height="270" alt="ImageJND_SRC44_001" src="https://github.com/user-attachments/assets/52c7b6d7-2bdc-44f1-9c81-3d213c0d9060" />
+
+## Label Format
+   * JND_samples: 50 files. Per source image: 1 file with 30 entries, one per test subject. 
+JNDs are in descending order.
+```
+JND_samples
+├── JND_image_01.txt
+│   ├── ImageJND_SRC<IMG NUM: XX> [JND #1, JND #2, ...]
+│   └── ...
+├── ...
+└── JND_image_50.txt
+```
+
+   * SQF_data: 50 files. Per source image: 1 file with 2 entries.
+Heights are proportional to the area under the step function, left of the corresponding JND.
+JNDs and Heights are in descending order.
+```
+SQF_data
+├── Image_1_l_h.txt
+│   ├──  JND #0, JND #1, ...
+         H #0, H #1, ...
+│   └── ...
+├── ...
+└── Image_50_l_h.txt
+```
 
 ## Main Dataset Page
 Main page: [USC Media Communications Lab   –  MCL-JCI Dataset](https://mcl.usc.edu/mcl-jci-dataset/#cit)
