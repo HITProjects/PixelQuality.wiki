@@ -124,7 +124,7 @@ SQF_data
 ```
 
 ### labels example
-content of file `Image_1_l_h`
+Content of file `Image_1_l_h`
 ```
  100  36  28  21  17  11
  1.00 0.97 0.90 0.78 0.64 0.20
