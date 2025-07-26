@@ -100,9 +100,19 @@ JND_samples
 └── JND_image_50.txt
 ```
 
+### labels example
+First 5 lines of file `JND_image_01`
+```
+ImageJND_SRC01 [29, 18, 13, 11, 8]
+ImageJND_SRC01 [23, 12, 10, 7]
+ImageJND_SRC01 [31, 17, 11, 6]
+ImageJND_SRC01 [29, 22, 13, 11, 8]
+ImageJND_SRC01 [38, 16, 10, 5]
+```
+
    * SQF_data: 50 files. Per source image: 1 file with 2 entries.
 Heights are proportional to the area under the step function, left of the corresponding JND.
-JNDs and Heights are in descending order.
+JNDs (marked "l" for "location", i.e. QF value) and Heights are in descending order.
 ```
 SQF_data
 ├── Image_1_l_h.txt
@@ -112,6 +122,14 @@ SQF_data
 ├── ...
 └── Image_50_l_h.txt
 ```
+
+### labels example
+content of file `Image_1_l_h`
+```
+ 100  36  28  21  17  11
+ 1.00 0.97 0.90 0.78 0.64 0.20
+```
+
 
 ## Main Dataset Page
 Main page: [USC Media Communications Lab   –  MCL-JCI Dataset](https://mcl.usc.edu/mcl-jci-dataset/#cit)
