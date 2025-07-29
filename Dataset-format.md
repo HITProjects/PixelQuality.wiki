@@ -5,15 +5,15 @@
 
 # Create JSON metadata file
 JSON array  of elements
-{"unique_sampel_id": unique string for a pair
-"clean_image": file_namename
-"distorted_image": file_name
-"score": number
-"metadata"
-{
-  "region"
-  "method"
-  Src_image" 
+{"unique_sampel_id": unique string for a pair,
+"clean_image": file_namename,
+"distorted_image": file_name,
+"score": number [0..1], 1 is different,
+"metadata":{  #preserve all original methadata
+  "region": coordinates,
+  "method": new_ref,
+  src_image":fuziki,
+    
 }}
 
 # Fusing patches
