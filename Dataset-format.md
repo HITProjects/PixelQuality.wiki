@@ -1,0 +1,32 @@
+# Generate image patches of size 20x20
+
+1. Do not recompress (use PNG file format)
+2. Randomly sample K regions from each full-size image
+
+# Create JSON metadata file
+JSON array  of elements
+{"unique_sampel_id": unique string for a pair
+"clean_image": file_namename
+"distorted_image": file_name
+"score": number
+"metadata"
+{
+  "region"
+  "method"
+  Src_image" 
+}}
+
+# Fusing patch
+1. Input: 2 patches from the clean and target
+2. Select 12x12 center from clean and paste into target(see PPT)
+3. Possible paste mode: copy, blend with alpha x*a+y(1-a)
+
+#Evaluate and filter
+1. Make a histogram of PSNR values of the center
+2. If too many infinite values, might need to filter if the difference is zero
+
+
+
+
+
+
