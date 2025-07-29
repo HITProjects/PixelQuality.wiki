@@ -16,7 +16,7 @@ JSON array  of elements
   Src_image" 
 }}
 
-# Fusing patch
+# Fusing patches
 1. Input: 2 patches from the clean and target
 2. Select 12x12 center from clean and paste into target(see PPT)
 3. Possible paste mode: copy, blend with alpha x*a+y(1-a)
