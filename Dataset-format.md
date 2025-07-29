@@ -26,6 +26,12 @@ JSON array  of elements
 2. If too many infinite values, might need to filter if the difference is zero
 
 
+#Task Description
+1. Code to create pairs (with patse3 12x12 center to clean patch 20x20)
+2. Save PNG files of pairs and cerate metadata json in standard format (put all dataset-specific info under metadata key)
+3. Produce histogram of PSNR , check if there is real difference between distorted and clean patches after 12x12 trick
+
+
 
 
 
