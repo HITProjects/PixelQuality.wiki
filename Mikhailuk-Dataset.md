@@ -47,6 +47,7 @@ TID2013
 ├── mos_std.txt     # Standard deviations of MOS
 ├── mos_with_names.txt
 └── readme.txt
+```
 
 ***
 
@@ -172,6 +173,7 @@ The dataset includes executables for ranking correlation analysis:
 ```bash
 spearman mos.txt ssim.txt
 kendall mos.txt psnr.txt
+```
 
 **Example Output**
 
@@ -184,6 +186,7 @@ Exotic : 0.651
 New    : 0.611
 Color  : 0.592
 Full   : 0.666
+```
 
 These tools provide correlation results for the entire dataset and for predefined subsets (e.g., Noise, Simple, Color, Exotic distortions).
 
@@ -212,6 +215,7 @@ Exotic : 0.651
 New : 0.611
 Color : 0.592
 Full : 0.666
+```
 
 These results highlight that **no single metric performs perfectly across all categories**.  
 For example, FSIMc performs very strongly in the **Simple** subset, but less so in **Exotic** or **Color** distortions.  
