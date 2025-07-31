@@ -58,11 +58,11 @@ Dataset-JND
 - **Resolution**: 512×512 to 1024×1024  
 - **Semantic Categories**: People (12), Animals (16), Plants (12), Objects (21), Landscapes (9), Outdoor (15), Buildings (12), Nature (9)  
 
-<img width="512" height="384" alt="I34" src="https://github.com/user-attachments/assets/b637f819-515e-4f42-ab3e-9d63220f1ffc" />
+<img width="250" height="187" alt="I34" src="https://github.com/user-attachments/assets/b637f819-515e-4f42-ab3e-9d63220f1ffc" />
 
-<img width="512" height="384" alt="I34_19_01" src="https://github.com/user-attachments/assets/4e8b174b-6d31-488b-8b48-90ac4c2e1c9c" />
+<img width="250" height="187" alt="I34_19_01" src="https://github.com/user-attachments/assets/4e8b174b-6d31-488b-8b48-90ac4c2e1c9c" />
 
-<img width="512" height="384" alt="I34_14_01" src="https://github.com/user-attachments/assets/6e6b8984-4dfe-4419-81a1-1a16e3a80f13" />
+<img width="250" height="187" alt="I34_14_01" src="https://github.com/user-attachments/assets/6e6b8984-4dfe-4419-81a1-1a16e3a80f13" />
 
 ***
 
