@@ -221,3 +221,28 @@ These results highlight that **no single metric performs perfectly across all ca
 For example, FSIMc performs very strongly in the **Simple** subset, but less so in **Exotic** or **Color** distortions.  
 This subset analysis helps researchers identify **strengths and weaknesses** of their metrics under different distortion conditions.
 
+***
+
+## Main Dataset Page
+- **Official Website & Download**: [http://ponomarenko.info/tid2013.htm](http://ponomarenko.info/tid2013.htm)  
+- **Archive Size**: ~913 MB (tid2013.rar)  
+- **Format**: Bitmap (BMP)  
+
+***
+
+## Associated Papers (Recommended Citation)
+
+If you use TID2013 in your research, please cite at least one of the following papers:
+
+1. **Ponomarenko, N., Jin, L., Ieremeiev, O., Lukin, V., Egiazarian, K., Astola, J., Vozel, B., Chehdi, K., Carli, M., Battisti, F., & Kuo, C.-C. J.**  
+   *Image database TID2013: Peculiarities, results and perspectives.*  
+   Signal Processing: Image Communication, 30, 57–77, Jan. 2015.  
+   doi: [10.1016/j.image.2014.10.009](https://doi.org/10.1016/j.image.2014.10.009)
+
+2. **Ponomarenko, N., Ieremeiev, O., Lukin, V., Egiazarian, K., Jin, L., Astola, J., Vozel, B., Chehdi, K., Carli, M., Battisti, F., & Kuo, C.-C. J.**  
+   *Color Image Database TID2013: Peculiarities and Preliminary Results.*  
+   Proceedings of EUVIP 2013, Paris, France, June 10–12, pp. 106–111.
+
+3. **Ponomarenko, N., Ieremeiev, O., Lukin, V., Egiazarian, K., Jin, L., Astola, J., Vozel, B., Chehdi, K., Carli, M., Battisti, F., & Kuo, C.-C. J.**  
+   *A New Color Image Database TID2013: Innovations and Results.*  
+   Proceedings of ACIVS 2013, Poznan, Poland, Oct. 2013, pp. 402–413.
