@@ -3,7 +3,7 @@ The **First Comprehensive Dataset with Multiple Distortion Types for Visual Just
 Unlike earlier JND datasets which focused mainly on compression distortions, this dataset provides a **generalized benchmark** for modeling human perceptual sensitivity across multiple distortions.  
 It enables training and evaluation of deep learning models for **interpolation detection, perceptual quality assessment, and screen pixel burn-in identification**.  
 
----
+***
 
 ## Process  
 
@@ -28,11 +28,12 @@ The dataset was built through a **two-stage JND selection scheme** combining obj
 - **Calibration:** Workers resized a frame to match a credit-card-sized reference (85mm × 53.98mm) to ensure consistent viewing scale, and viewed images from a distance of 30 cm.  
 - Only images with an **average rating < 2.5** (after removing unreliable responses using ITU-R BT.500) were selected as final JND maps.  
 
----
+***
 
 ## Dataset Breakdown  
 
 **Structure**
+<pre>
 Dataset-JND
 ├── ref_img
 │ ├── I01.png
@@ -45,9 +46,10 @@ Dataset-JND
 ├── mos.txt
 ├── paper.pdf
 └── README.txt
+</pre>
 
----
 
+***
 
 **Images**  
 - **Reference Images**: 106 pristine source images  
@@ -56,7 +58,13 @@ Dataset-JND
 - **Resolution**: 512×512 to 1024×1024  
 - **Semantic Categories**: People (12), Animals (16), Plants (12), Objects (21), Landscapes (9), Outdoor (15), Buildings (12), Nature (9)  
 
----
+<img width="512" height="384" alt="I34" src="https://github.com/user-attachments/assets/b637f819-515e-4f42-ab3e-9d63220f1ffc" />
+
+<img width="512" height="384" alt="I34_19_01" src="https://github.com/user-attachments/assets/4e8b174b-6d31-488b-8b48-90ac4c2e1c9c" />
+
+<img width="512" height="384" alt="I34_14_01" src="https://github.com/user-attachments/assets/6e6b8984-4dfe-4419-81a1-1a16e3a80f13" />
+
+***
 
 ## Label Format  
 
@@ -78,7 +86,7 @@ Dataset-JND
 - **Mean/Std**: Statistical summary across raters for each distorted image.  
 - **Threshold**: Images with mean < 2.5 were considered JND maps.  
 
----
+***
 
 ## Distortion Types  
 
@@ -108,13 +116,13 @@ Dataset-JND
 24. Sparse sampling and reconstruction (13)  
 25. Chromatic aberrations (47)  
 
----
+***
 
 ## Main Dataset Page  
 - **Google Drive**: [Download Here](https://drive.google.com/file/d/14sy2k5SXNDkrFCZIf-oQ7tVSSQsdjbnT/view)  
 - **GitHub Repository**: [Project Page](https://github.com/jianjin008/Dataset-with-Multiple-Distortion-Types-for-Visual-Just-Noticeable-Differences/tree/main)  
 
----
+***
 
 ## Associated Paper (Recommended Citation)  
 **Yaxuan Liu, Jian Jin, Yuan Xue, Weisi Lin**  
