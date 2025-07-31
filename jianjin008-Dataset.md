@@ -1,73 +1,86 @@
 ## Introduction  
-The **First Comprehensive Dataset with Multiple Distortion Types for Visual Just-Noticeable Differences (JND)** is the first dataset to provide a wide range of **25 different distortion types** for JND modeling. Unlike prior JND datasets that focused only on compression distortions, this dataset extends JND analysis to multiple types of image degradations, making it valuable for developing **generalized JND models** that can reflect the human visual system’s sensitivity to varied distortions.  
-
-This dataset was introduced in the paper:  
-> **Yaxuan Liu, Jian Jin, Yuan Xue, Weisi Lin.** *The First Comprehensive Dataset with Multiple Distortion Types for Visual Just-Noticeable Differences*.  
-Harbin Engineering University · Nanyang Technological University · Fudan University  
+The **First Comprehensive Dataset with Multiple Distortion Types for Visual Just-Noticeable Differences (JND)** is the first JND dataset to cover a wide range of **25 different distortion types**.  
+Unlike earlier JND datasets which focused mainly on compression distortions, this dataset provides a **generalized benchmark** for modeling human perceptual sensitivity across multiple distortions.  
+It enables training and evaluation of deep learning models for **interpolation detection, perceptual quality assessment, and screen pixel burn-in identification**.  
 
 ---
 
 ## Process  
-The dataset was created using a **coarse-to-fine JND selection scheme**:
 
-1. **Coarse JND Candidate Selection**  
-   - Candidate images were extracted from existing Image Quality Assessment (IQA) datasets: **TID2008**, **TID2013**, and **KADID-10k**.  
-   - Distorted images were filtered based on **Mean Opinion Scores (MOS)** thresholds to quickly identify high-quality candidates likely to be at JND levels.  
+The dataset was built through a **two-stage JND selection scheme** combining objective filtering with subjective human testing.  
 
-2. **Fine JND Map Selection**  
-   - A **crowdsourced subjective assessment** was conducted via Amazon Mechanical Turk (AMT).  
-   - Workers participated in a **flicker test** where pristine and candidate images alternated at 8 Hz.  
-   - They classified each candidate as **no flicker**, **slight flicker**, or **obvious flicker**.  
-   - Images rated as *no flicker* or *slight flicker* were kept as final JND maps.  
+### Step 1: Coarse Candidate Selection  
+- Distorted images were taken from established Image Quality Assessment (IQA) datasets: **TID2008**, **TID2013**, and **KADID-10k**.  
+- **Mean Opinion Scores (MOS)** were normalized for each dataset to ensure comparability.  
+- Images with high MOS (i.e., nearly indistinguishable from their reference) were chosen as JND candidates.  
+  - MOS thresholds:  
+    - **KADID-10k** → 0.855  
+    - **TID2013 / TID2008** → 0.795  
 
-**Calibration** was performed to ensure images appeared the same physical size across devices using a credit-card-sized reference, and workers were asked to maintain a 30 cm viewing distance.  
+### Step 2: Fine JND Selection via Flicker Test  
+- Candidates were evaluated through **crowdsourced subjective assessment** on Amazon Mechanical Turk (AMT).  
+- **Test Protocol:**  
+  - Each candidate alternated with its pristine reference at **8 Hz**.  
+  - Raters judged visibility of differences as:  
+    - **1 = No Flicker** (no visible change)  
+    - **2 = Slight Flicker** (subtle differences, e.g., mild brightness change)  
+    - **3 = Obvious Flicker** (clear differences across the image)  
+- **Calibration:** Workers resized a frame to match a credit-card-sized reference (85mm × 53.98mm) to ensure consistent viewing scale, and viewed images from a distance of 30 cm.  
+- Only images with an **average rating < 2.5** (after removing unreliable responses using ITU-R BT.500) were selected as final JND maps.  
 
 ---
 
 ## Dataset Breakdown  
 
-- **Reference Images**: 106 pristine source images (`ref_img` folder)  
-- **Distorted Images**: 1,642 JND maps (`jnd_img` folder)  
-- **Distortion Types**: 25 categories  
-- **Resolution**: All images are high quality, resolutions inherited from source IQA datasets (mainly around 512×512 to 1024×1024 pixels).  
-- **Semantic Diversity**: Source images span 8 categories: People (12), Animals (16), Plants (12), Objects (21), Landscapes (9), Outdoor Scenes (15), Buildings (12), and Nature (9).  
+**Structure**
+Dataset-JND
+├── ref_img
+│ ├── I01.png
+│ ├── ...
+│ └── I106.png
+├── jnd_img
+│ ├── I01_02_01.png
+│ ├── ...
+│ └── I106_25_03.png
+├── mos.txt
+├── paper.pdf
+└── README.txt
 
 ---
 
-## Image Format  
-- Images are stored in **PNG** format to preserve quality without introducing additional compression artifacts.  
+
+**Images**  
+- **Reference Images**: 106 pristine source images  
+- **Distorted Images**: 1,642 JND images  
+- **Format**: PNG  
+- **Resolution**: 512×512 to 1024×1024  
+- **Semantic Categories**: People (12), Animals (16), Plants (12), Objects (21), Landscapes (9), Outdoor (15), Buildings (12), Nature (9)  
 
 ---
 
 ## Label Format  
 
-Filenames encode both **reference image ID**, **distortion type**, and **distortion level**.
-
 **Naming Convention**  
 - Example: `I01_02_01`  
-  - `I01`: Reference image number  
-  - `02`: Distortion type serial number  
-  - `01`: Distortion level  
+  - `I01` → Reference image ID  
+  - `02` → Distortion type ID  
+  - `01` → Distortion level  
 
-**Structure Example**  
+**Label Structure Example**  
 
-| Filename   | Reference ID | Distortion Type | Distortion Level |
-|------------|-------------|----------------|-----------------|
-| I01_02_01  | I01         | 02             | 01              |
-| I12_14_03  | I12         | 14             | 03              |
+| image id | distortion type | number of ratings | mean | std | ratings |
+|----------|----------------|------------------|------|-----|---------|
+| I01_02_01 | Additive noise in color components | 30 | 1.9 | 0.42 | [1, 2, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 1] |
+| I12_14_03 | JPEG | 28 | 2.2 | 0.36 | [2, 3, 2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 3, 2, 2, 2, 2, 3, 2, 2, 3, 2, 3, 2, 2, 2, 3, 2] |
 
-**Ratings**  
-- Subjective labels were collected using scores:  
-  - **1** = No Flicker  
-  - **2** = Slight Flicker  
-  - **3** = Obvious Flicker  
-- After outlier removal using ITU-R BT.500 guidelines, images with an **average score < 2.5** were classified as JND maps.  
+**Explanation**  
+- **Ratings**: Raw subjective scores from raters (1–3 scale).  
+- **Mean/Std**: Statistical summary across raters for each distorted image.  
+- **Threshold**: Images with mean < 2.5 were considered JND maps.  
 
 ---
 
 ## Distortion Types  
-
-The dataset covers 25 types of distortions:
 
 1. Additive Gaussian noise (19 maps)  
 2. Additive noise in color components (115)  
@@ -98,12 +111,12 @@ The dataset covers 25 types of distortions:
 ---
 
 ## Main Dataset Page  
-- **Google Drive Download**: [Dataset Link](https://drive.google.com/file/d/14sy2k5SXNDkrFCZIf-oQ7tVSSQsdjbnT/view)  
-- **GitHub Repository**: [Dataset GitHub](https://github.com/jianjin008/Dataset-with-Multiple-Distortion-Types-for-Visual-Just-Noticeable-Differences/tree/main)  
+- **Google Drive**: [Download Here](https://drive.google.com/file/d/14sy2k5SXNDkrFCZIf-oQ7tVSSQsdjbnT/view)  
+- **GitHub Repository**: [Project Page](https://github.com/jianjin008/Dataset-with-Multiple-Distortion-Types-for-Visual-Just-Noticeable-Differences/tree/main)  
 
 ---
 
-## Associated Paper  
+## Associated Paper (Recommended Citation)  
 **Yaxuan Liu, Jian Jin, Yuan Xue, Weisi Lin**  
-*The First Comprehensive Dataset with Multiple Distortion Types for Visual Just-Noticeable Differences*  
-Harbin Engineering University, Nanyang Technological University, and Fudan University.  
+*The First Comprehensive Dataset with Multiple Distortion Types for Visual Just-Noticeable Differences*.  
+IEEE Transactions on Circuits and Systems for Video Technology, 2023.  
