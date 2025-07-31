@@ -147,16 +147,16 @@ The dataset provides precomputed values for several widely used objective metric
 - `psnr.txt` – Peak Signal-to-Noise Ratio (luminance only)  
 - `ssim.txt` – Structural Similarity Index (SSIM)  
 - `mssim.txt` – Multi-Scale SSIM (MSSIM)  
-- `psnrhvs.txt` – PSNR-HVS (with HVS modeling)  
-- `psnrhvsm.txt` – PSNR-HVS-M  
-- `psnrha.txt` – PSNR-HA  
-- `psnrhma.txt` – PSNR-HMA  
-- `vifp.txt` – Pixel-domain Visual Information Fidelity (VIFP)  
-- `nqm.txt` – Noise Quality Measure (NQM)  
-- `wsnr.txt` – Weighted Signal-to-Noise Ratio (WSNR)  
-- `vsnr.txt` – Visual Signal-to-Noise Ratio (VSNR)  
-- `fsim.txt` – Feature Similarity Index (FSIM)  
-- `fsimc.txt` – Color FSIM (FSIMc)  
+- `psnrhvs.txt` - PSNR-HVS (with HVS modeling)  
+- `psnrhvsm.txt` - PSNR-HVS-M  
+- `psnrha.txt` - PSNR-HA  
+- `psnrhma.txt` - PSNR-HMA  
+- `vifp.txt` - Pixel-domain Visual Information Fidelity (VIFP)  
+- `nqm.txt` - Noise Quality Measure (NQM)  
+- `wsnr.txt` - Weighted Signal-to-Noise Ratio (WSNR)  
+- `vsnr.txt` - Visual Signal-to-Noise Ratio (VSNR)  
+- `fsim.txt` - Feature Similarity Index (FSIM)  
+- `fsimc.txt` - Color FSIM (FSIMc)  
 
 These files allow direct benchmarking of your algorithm against known metrics.
 
