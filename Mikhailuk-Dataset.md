@@ -143,10 +143,10 @@ TID2013 also includes benchmark correlations of common image quality metrics wit
 
 The dataset provides precomputed values for several widely used objective metrics:
 
-- `psnrc.txt` – Peak Signal-to-Noise Ratio (chroma)  
-- `psnr.txt` – Peak Signal-to-Noise Ratio (luminance only)  
-- `ssim.txt` – Structural Similarity Index (SSIM)  
-- `mssim.txt` – Multi-Scale SSIM (MSSIM)  
+- `psnrc.txt` - Peak Signal-to-Noise Ratio (chroma)  
+- `psnr.txt` - Peak Signal-to-Noise Ratio (luminance only)  
+- `ssim.txt` - Structural Similarity Index (SSIM)  
+- `mssim.txt` - Multi-Scale SSIM (MSSIM)  
 - `psnrhvs.txt` - PSNR-HVS (with HVS modeling)  
 - `psnrhvsm.txt` - PSNR-HVS-M  
 - `psnrha.txt` - PSNR-HA  
