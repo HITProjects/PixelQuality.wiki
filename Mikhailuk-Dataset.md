@@ -169,25 +169,6 @@ The dataset includes executables for ranking correlation analysis:
 - `spearman.exe` → computes Spearman rank correlation  
 - `kendall.exe` → computes Kendall rank correlation  
 
-**Usage Examples:**
-```bash
-spearman mos.txt ssim.txt
-kendall mos.txt psnr.txt
-```
-
-**Example Output**
-
-```bash
-kendall.exe mos.txt FSIMc.txt
-Noise  : 0.722
-Actual : 0.742
-Simple : 0.792
-Exotic : 0.651
-New    : 0.611
-Color  : 0.592
-Full   : 0.666
-```
-
 These tools provide correlation results for the entire dataset and for predefined subsets (e.g., Noise, Simple, Color, Exotic distortions).
 
 ***
