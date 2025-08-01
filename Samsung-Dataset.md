@@ -60,6 +60,8 @@ There are 18 groups of 6 files:
    * 1 metadata JSON file - annotations_metadata.json.
    * 8044 PNG file: File name is it's crop_id; each file is a 12x12 crop of an image; patches are rank
 
+   Crops are not arranged or grouped. Correlating crops is done programmatically by metadata.
+
 ## Label Format
 The file annotations_metadata.json contains dictionaries of the form:
 ```
