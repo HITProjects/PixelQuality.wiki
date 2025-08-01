@@ -44,6 +44,8 @@ Samsung
 ## Images
 * In "Images":
    * 108 files per sources file - Fuziki, Res40 and TE42.
+
+      Format: BAYER10 GBRG
    * Files are grouped by name, not folders: each BP case marks a groups (e.g. "case1").
 There are 18 groups of 6 files:
 
