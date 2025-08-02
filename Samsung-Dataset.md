@@ -12,7 +12,12 @@ Crop quality is graded with color and numerical score:
 
 
 # Process
-?
+For each source (Fuziki, RE40, TE42) and each case number:
+1. Take the GT image.
+2. Subtracted the entire BP map from it.
+3. Fix the image - once with new interpolation and once with reference interpolations, resulting in @new and @ref images. 
+4. Take crops from @new, @ref and @bp_map at the same ROI.
+
 
 # Dataset breakdown
 
@@ -60,7 +65,10 @@ There are 18 groups of 6 files:
    * 1 metadata JSON file - annotations_metadata.json.
    * 8044 PNG file: File name is it's crop_id; each file is a 12x12 crop of an image; patches are rank
 
-   Crops are not arranged or grouped. Correlating crops is done programmatically by metadata.
+   Crops are not grouped by crop_id - they are correlated by metadata using image_source, bp_case and roi.
+
+   Most correlated crops are groups of 4: new, ref, bd_map, gt. 8 outlier crops exist that don't correlate with other crops (ids: 4579906, 4579908, 4579990, 4580086, 4580282, 4580390, 4580546, 4620194).
+   
 
 ## Label Format
 The file annotations_metadata.json contains dictionaries of the form:
