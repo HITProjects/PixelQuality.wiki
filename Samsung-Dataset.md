@@ -63,11 +63,11 @@ There are 18 groups of 6 files:
 
 * In "crops":
    * 1 metadata JSON file - annotations_metadata.json.
-   * 8044 PNG file: File name is it's crop_id; each file is a 12x12 crop of an image; patches are rank
+   * 8044 PNG file: File name is it's crop_id. Most files are 20x20 crops of an image in "Images". There are 160 crop groups (640 crops) that are not 20x20.
 
-   Crops are not grouped by crop_id - they are correlated by metadata using image_source, bp_case and roi.
+   * Crops are not grouped by crop_id - they are correlated by metadata using image_source, bp_case and roi.
 
-   Most correlated crops are groups of 4: new, ref, bd_map, gt. 8 outlier crops exist that don't correlate with other crops (ids: 4579906, 4579908, 4579990, 4580086, 4580282, 4580390, 4580546, 4620194).
+     Most correlated crops are groups of 4: new, ref, bd_map, gt. 8 outlier crops exist that don't correlate with other crops (ids: 4579906, 4579908, 4579990, 4580086, 4580282, 4580390, 4580546, 4620194).
    
 
 ## Label Format
