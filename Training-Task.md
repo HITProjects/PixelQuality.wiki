@@ -30,7 +30,7 @@ Welcome to try other configurations
 
 ### outcomes
 * Code(Nodebook) in the git folder
-* Report in md, same folder
+* Report outcomes in markdown file in appropriate (dataset name) folder in Git
 * Include relevant graphs and tables
 
 ### Next meeting: Each team member present the progress of training
