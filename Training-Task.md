@@ -30,8 +30,10 @@ Welcome to try other configurations
 
 ### outcomes
 * Code(Nodebook) in the git folder
-* Report in md , same folder
+* Report in md, same folder
 * Include relevant graphs and tables
+
+### Next meeting: Each team member present the progress of training
 
 
 
