@@ -12,9 +12,9 @@
 * Stack two images togther ( 6 x 20 x 20) tensor
 * No augmentations 
 * Layers  
-1. [in=6, out=6, kernel=3]
-2  [in=6, out=3, kernel=1]
-3. [in=3, out=1, kernel=3]
+1. CNN [in=6, out=6, kernel=3]
+2  CNN [in=6, out=3, kernel=1]
+3. CNN [in=3, out=1, kernel=3]
 4. Flatten
 5. Linear Layer [..., 1]
 6. Sigmoid
