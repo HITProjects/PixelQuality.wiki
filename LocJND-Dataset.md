@@ -1,6 +1,3 @@
-
-# LocJND (KonJND++) – Dataset
-
 ## Introduction
 
 The **LocJND (KonJND++)** dataset contains source (pristine) images, their associated human-perception-derived HEATmaps, and compressed variants at the "just noticeable difference" (PJND) threshold. Each HEATmap summarizes around 43 subjective ratings and 129 click-points per image, highlighting local regions most sensitive to visual compression artifacts. The dataset enables development and evaluation of models for local perceptual quality assessment.
