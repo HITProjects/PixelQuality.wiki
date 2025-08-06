@@ -1,13 +1,13 @@
 
 # LocJND (KonJND++) – Dataset
 
-## 📌 Introduction
+## Introduction
 
 The **LocJND (KonJND++)** dataset contains source (pristine) images, their associated human-perception-derived HEATmaps, and compressed variants at the "just noticeable difference" (PJND) threshold. Each HEATmap summarizes around 43 subjective ratings and 129 click-points per image, highlighting local regions most sensitive to visual compression artifacts. The dataset enables development and evaluation of models for local perceptual quality assessment.
 
 ---
 
-## 🛠️ Process & Label Creation
+## Process & Label Creation
 
 - **Image Selection:** We used the three available "test" images, each with a reference (original), a HEATmap, and a compressed version at the human PJND threshold.
 - **Crowdsourced PJND collection:** For each image, ~43 participants performed a flicker test, adjusting a slider to the compression level where distortion first became perceptible and clicking up to three points where flicker was detected.
@@ -22,7 +22,7 @@ The **LocJND (KonJND++)** dataset contains source (pristine) images, their assoc
 
 ---
 
-## 📦 Dataset Organization
+## Dataset Organization
 
 └── dataset/    
 ├── orig_patches/ # 20×20 original patches from reference image     
@@ -32,7 +32,7 @@ The **LocJND (KonJND++)** dataset contains source (pristine) images, their assoc
 
 ---
 
-## 🧾 Metadata Table Format (`metadata.csv`)
+## Metadata Table Format (`metadata.csv`)
 
 | image_id | patch_id | orig_path              | mixed_path                  | center_x | center_y | label | bin | aug_type |
 |----------|----------|------------------------|-----------------------------|----------|----------|-------|-----|----------|
@@ -49,7 +49,7 @@ The **LocJND (KonJND++)** dataset contains source (pristine) images, their assoc
 
 ---
 
-## 📊 Number of Images & Examples
+## Number of Images & Examples
 
 - **Source images:**  
   - `Test_SRC0027.png` (JPEG)  
@@ -71,7 +71,7 @@ The **LocJND (KonJND++)** dataset contains source (pristine) images, their assoc
 
 ---
 
-## 📥 Download the Dataset
+## Download the Dataset
 
 The complete LocJND dataset, including all original patches, mixed patches, and metadata CSV, is available for download from the HIT SharePoint:
 
@@ -87,7 +87,7 @@ If you use the data, please cite this project and include a link to the SharePoi
 
 ---
 
-## 🎯 How to Use
+## How to Use
 
 1. **Load the metadata table:** For each row, access `orig_path`, `mixed_path`, and `label`.
 2. **Model input:** The model receives a pair — (original patch, mixed patch) — and predicts the label.
@@ -96,29 +96,10 @@ If you use the data, please cite this project and include a link to the SharePoi
 
 ---
 
-## 📝 Example Usage in Python
-
-```python
-import pandas as pd
-import cv2
-import os
-
-df = pd.read_csv("dataset/metadata.csv")
-for idx, row in df.head(3).iterrows():
-    orig = cv2.imread(os.path.join("dataset", row.orig_path))
-    mixed = cv2.imread(os.path.join("dataset", row.mixed_path))
-    label = row.label
-    # ... feed to model or visualize ...
-```
----
-
-## 🏗️ References & Further Reading     
+## References & Further Reading     
 Chen, G., Lin, H., Wiedemann, O., Saupe, D. (2023).     
 Localization of Just Noticeable Difference for Image Compression.
 QoMEX 2023.
 arxiv.org/abs/2306.07678
 
 Original project and code: https://github.com/angchen-dev/LocJND
-
-
-
