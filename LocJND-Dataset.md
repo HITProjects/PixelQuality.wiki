@@ -22,43 +22,17 @@ The **LocJND (KonJND++)** dataset contains source (pristine) images, their assoc
 
 ---
 
-## Dataset Organization
+## Dataset breakdown
 
-└── dataset/    
-├── orig_patches/ # 20×20 original patches from reference image     
-├── mixed_patches/ # 20×20 mixed patches (with 12×12 compressed center)  
-└── metadata.csv # Table with all patch metadata and labels 
+### Number of Images
 
-
----
-
-## Metadata Table Format (`metadata.csv`)
-
-| image_id | patch_id | orig_path              | mixed_path                  | center_x | center_y | label | bin | aug_type |
-|----------|----------|------------------------|-----------------------------|----------|----------|-------|-----|----------|
-| 0045     | 0001     | orig_patches/0045_0001.png | mixed_patches/0045_0001_none.png | 220      | 156      | 0.75  | 5   | none     |
-| 0045     | 0001     | orig_patches/0045_0001.png | mixed_patches/0045_0001_flip_h.png | 220      | 156      | 0.75  | 5   | flip_h   |
-| ...      | ...      | ...                    | ...                         | ...      | ...      | ...   | ... | ...      |
-
-- **orig_path:** Path to the original 20×20 patch (RGB).
-- **mixed_path:** Path to the mixed patch (center replaced).
-- **center_x, center_y:** Coordinates of the patch center in the original image.
-- **label:** Scalar value from the scalar_map [0–1] at the patch center.
-- **bin:** Discrete bin (1–5) for balanced sampling (higher = hotter).
-- **aug_type:** Type of augmentation (none/flip_h/flip_v/rot90/rot180/rot270).
-
----
-
-## Number of Images & Examples
-
-- **Source images:**  
-  - `Test_SRC0027.png` (JPEG)  
-  - `Test_SRC0045.png` (JPEG)  
-  - `Test_SRC0058.png` (BPG)
-- **Image size:** 640×480 pixels.
-- **HEATmaps:** `*_HEAT.png` — generated from ~43 raters and ~129 clicks per image.
-- **Compressed variants:**  
-  - Example: `Test_SRC0045_JPEG_048.jpg` (PJND compression level for that image).
+- 3 source/reference images:  
+  - Test_SRC0027.png (JPEG)  
+  - Test_SRC0045.png (JPEG)  
+  - Test_SRC0058.png (BPG)
+- Each image: 640×480 pixels.
+- For each: HEATmap and PJND-level compressed version (e.g., Test_SRC0045_JPEG_048.jpg).
+- Example visualization: 
 
 <img width="320" height="240" alt="Test_SRC0045_HEAT" src="https://github.com/user-attachments/assets/8b08d67d-b686-4523-bf12-3269269cce85" />
 <img width="320" height="240" alt="Test_SRC0045" src="https://github.com/user-attachments/assets/d1395728-11dd-4c75-b319-92dc8318f9d3" />
@@ -71,28 +45,43 @@ The **LocJND (KonJND++)** dataset contains source (pristine) images, their assoc
 
 ---
 
-## Download the Dataset
+### Label Format
 
-The complete LocJND dataset, including all original patches, mixed patches, and metadata CSV, is available for download from the HIT SharePoint:
+- Each patch has:
+    - orig_path: Path to original 20×20 patch.
+    - mixed_path: Path to mixed patch (center replaced).
+    - center_x, center_y: Patch center in image coordinates.
+    - label: Scalar value [0–1] from the scalar map at center.
+    - bin: Discrete bin index (by label).
+    - aug_type: Augmentation applied (none, flip_h, flip_v, rot90, rot180, rot270).
 
-- [Download Dataset Folder (SharePoint)](https://hitacil-my.sharepoint.com/:f:/g/personal/alexanderap_hit_ac_il/Eryeb3WmoBJOuX8bfbRkAa4B-1PHRPBDgBEQf9nRizaXNQ?e=PDBQU1)
+Example (metadata.csv):
 
-> **Includes:**  
-> • `orig_patches/` — Original 20×20 patches  
-> • `mixed_patches/` — Mixed patches with compressed center  
-> • `metadata.csv` — Metadata and labels table  
-> • Example scalar maps/heatmaps
-
-If you use the data, please cite this project and include a link to the SharePoint dataset location.
+| image_id | patch_id | orig_path                | mixed_path                   | center_x | center_y | label | bin | aug_type |
+|----------|----------|-------------------------|------------------------------|----------|----------|-------|-----|----------|
+| 0045     | 0001     | orig_patches/0045_0001.png | mixed_patches/0045_0001_none.png | 220      | 156      | 0.75  | 5   | none     |
+| 0045     | 0001     | orig_patches/0045_0001.png | mixed_patches/0045_0001_flip_h.png | 220      | 156      | 0.75  | 5   | flip_h   |
 
 ---
 
-## How to Use
+## Dataset Organization
 
-1. **Load the metadata table:** For each row, access `orig_path`, `mixed_path`, and `label`.
-2. **Model input:** The model receives a pair — (original patch, mixed patch) — and predicts the label.
-3. **Balanced learning:** Use `bin` to stratify training/validation splits, or as sample weights if needed.
-4. **DataLoader:** Easily iterate and batch by reading the CSV and loading paired images by path.
+- dataset/orig_patches/ - 20×20 original patches  
+- dataset/mixed_patches/ - 20×20 mixed patches (with compressed center)  
+- dataset/metadata.csv - Patch metadata and labels table
+
+---
+
+## Download
+
+Download the complete dataset (patch images and CSV) from SharePoint:  
+[Download LocJND Dataset (SharePoint)](https://hitacil-my.sharepoint.com/:f:/g/personal/alexanderap_hit_ac_il/Eryeb3WmoBJOuX8bfbRkAa4B-1PHRPBDgBEQf9nRizaXNQ?e=PDBQU1)
+
+Includes:
+- orig_patches/
+- mixed_patches/
+- metadata.csv
+- Example scalar maps/heatmaps
 
 ---
 
