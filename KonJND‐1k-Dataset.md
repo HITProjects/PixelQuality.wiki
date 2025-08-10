@@ -12,6 +12,7 @@ Raters were asked to: "Adjust the slider until you can just barely perceive a di
 
 ## Number of Images
 The dataset contains 1,008 source (reference) images. These are split: 504 images are compressed using Better Portable Graphics (BPG), each having 51 distorted versions, and the remaining 504 images are compressed using JPEG, each with 100 distorted versions. All images (source and distorted) maintain a consistent resolution of 640x480 pixels.
+
 <img width="350" height="263" alt="SRC0004" src="https://github.com/user-attachments/assets/8fa0565e-2107-4694-8349-bfc23199890a" />
 <img width="350" height="263" alt="SRC0014" src="https://github.com/user-attachments/assets/5bf1bb72-52fd-4980-a44f-43c7d7b62229" />
 <img width="350" height="263" alt="SRC0356" src="https://github.com/user-attachments/assets/0fb8dc4c-9ba8-48f9-b352-9819ecd6c7b3" />
