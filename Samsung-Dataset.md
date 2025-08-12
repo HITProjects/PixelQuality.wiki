@@ -16,7 +16,8 @@ For each source (Fuziki, RE40, TE42) and each case number:
 1. Take the GT image.
 2. Subtracted the entire BP map from it.
 3. Fix the image - once with new interpolation and once with reference interpolations, resulting in @new and @ref images. 
-4. Take crops from @new, @ref and @bp_map at the same ROI.
+4. Give the image to a subject, who gives each BP region a similarity rating - red, orange or green (from least to most similar).
+4. Take crops - corresponding (same ROI) BP region from @new, @ref and @bp_map.
 
 
 # Dataset breakdown
