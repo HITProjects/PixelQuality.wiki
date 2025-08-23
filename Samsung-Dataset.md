@@ -7,7 +7,7 @@ Contains 2 main folders:
 
 Crop quality is graded with color and numerical score:
 * Bad: Red / 0
-* Moderate: Yellow / 0.5
+* Moderate: Orange / 0.5
 * Good: Green / 1
 
 
